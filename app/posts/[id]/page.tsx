@@ -19,7 +19,7 @@ export default async function PostDetail({
   if (!res.ok) {
     return (
       <main className="p-12">
-        <h1 className="text-red-500">ไม่พบบทความ #{params.id}</h1>
+        <h1 className="text-red-500">ไม่พบบทความ #{id}</h1>
       </main>
     );
   }

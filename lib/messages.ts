@@ -49,3 +49,6 @@ export async function updateMessage(id: string, updates: { message?: string }) {
 export async function deleteMessage(id: string) {
  return prisma.message.delete({ where: { id } });
 }
+export async function getMessageById(id: string) {
+ return prisma.message.findUnique({ where: { id } });
+}

@@ -1,6 +1,7 @@
-import Image from "next/image";
+// app/page.tsx
+import { Suspense } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Link from 'next/link'
+import Link from "next/link";
 import { cookies } from "next/headers";
 import {
   faHandsClapping,
@@ -11,14 +12,15 @@ import {
   faCircleInfo,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
+import type { Metadata } from "next";
 
-import type { Metadata } from 'next';
 export const metadata: Metadata = {
- title: 'หน้าแรก',
+  title: "หน้าแรก",
 };
 
-export async function UsersPage() {
-  await cookies(); // ทำให้ route นี้เป็น dynamic ตอน request
+// 1. เอา export ออก (ป้องกัน Next.js type validator error) และใช้เป็น Server Component ปกติ
+async function CurrentDate() {
+  await cookies(); // ทำให้ส่วนนี้เป็น dynamic ตอน request
 
   const formattedDate = new Date().toLocaleDateString("en-US", {
     timeZone: "Asia/Bangkok",
@@ -27,93 +29,90 @@ export async function UsersPage() {
   return <span>วันที่: {formattedDate}</span>;
 }
 
-
 export default function Home() {
-  return (    
+  return (
     <main className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50/40 to-indigo-50/50 px-6 py-12 text-slate-800">
-  <div className="mx-auto max-w-2xl space-y-6">
-    {/* Header */}
-    <header className="space-y-2">
-      <h1 className="flex items-center gap-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-        <FontAwesomeIcon
-          icon={faHandsClapping}
-          className="text-amber-500"
-        />
-        <span>สวัสดี Next.js + TypeScript!</span>
-      </h1>
-      <p className="text-sm text-slate-500">
-        ยินดีต้อนรับสู่หน้าเริ่มต้นของโปรเจกต์
-      </p>
-    </header>
+      <div className="mx-auto max-w-2xl space-y-6">
+        {/* Header */}
+        <header className="space-y-2">
+          <h1 className="flex items-center gap-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <FontAwesomeIcon
+              icon={faHandsClapping}
+              className="text-amber-500"
+            />
+            <span>สวัสดี Next.js + TypeScript!</span>
+          </h1>
+          <p className="text-sm text-slate-500">
+            ยินดีต้อนรับสู่หน้าเริ่มต้นของโปรเจกต์
+          </p>
+        </header>
 
-    {/* Profile Card */}
-    <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
-      <div className="space-y-3">
-        <div className="flex items-center gap-3 text-base">
-          <FontAwesomeIcon
-            icon={faUser}
-            className="w-4 text-blue-600"
-          />
-          <span className="text-slate-500">ชื่อ:</span>
-          <strong className="font-semibold text-slate-900">[ชื่อของคุณ]</strong>
-        </div>
+        {/* Profile Card */}
+        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-base">
+              <FontAwesomeIcon icon={faUser} className="w-4 text-blue-600" />
+              <span className="text-slate-500">ชื่อ:</span>
+              <strong className="font-semibold text-slate-900">
+                [ชื่อของคุณ]
+              </strong>
+            </div>
 
-        <div className="flex items-center gap-3 text-base">
-          <FontAwesomeIcon
-            icon={faIdCard}
-            className="w-4 text-blue-600"
-          />
-          <span className="text-slate-500">รหัสนิสิต:</span>
-          <strong className="font-semibold text-slate-900">[รหัสนิสิต]</strong>
-        </div>
+            <div className="flex items-center gap-3 text-base">
+              <FontAwesomeIcon icon={faIdCard} className="w-4 text-blue-600" />
+              <span className="text-slate-500">รหัสนิสิต:</span>
+              <strong className="font-semibold text-slate-900">
+                [รหัสนิสิต]
+              </strong>
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-blue-100 bg-blue-50/80 px-4 py-3 text-sm font-medium text-blue-800">
+            <FontAwesomeIcon icon={faCalendarDays} className="text-blue-600" />
+            {/* 2. ครอบด้วย <Suspense> และเรียกแบบ JSX component */}
+            <Suspense fallback={<span>กำลังโหลดวันที่...</span>}>
+              <CurrentDate />
+            </Suspense>
+          </div>
+        </section>
+
+        {/* Navigation Links */}
+        <nav className="grid gap-3 sm:grid-cols-2" aria-label="เมนูด่วน">
+          <Link
+            href="/courses"
+            className="group flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 font-medium text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
+          >
+            <span className="flex items-center gap-3">
+              <FontAwesomeIcon
+                icon={faBookOpen}
+                className="w-4 text-blue-600"
+              />
+              <span>รายวิชาของฉัน</span>
+            </span>
+            <FontAwesomeIcon
+              icon={faArrowRight}
+              className="text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
+            />
+          </Link>
+
+          <Link
+            href="/about"
+            className="group flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 font-medium text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
+          >
+            <span className="flex items-center gap-3">
+              <FontAwesomeIcon
+                icon={faCircleInfo}
+                className="w-4 text-blue-600"
+              />
+              <span>เกี่ยวกับฉัน</span>
+            </span>
+            <FontAwesomeIcon
+              icon={faArrowRight}
+              className="text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
+            />
+          </Link>
+        </nav>
       </div>
-
-      <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-blue-100 bg-blue-50/80 px-4 py-3 text-sm font-medium text-blue-800">
-        <FontAwesomeIcon icon={faCalendarDays} className="text-blue-600" />
-        <span>{ UsersPage() }
-
-          
-        </span>
-      </div>
-    </section>
-
-    {/* Navigation Links */}
-    <nav className="grid gap-3 sm:grid-cols-2" aria-label="เมนูด่วน">
-      <Link
-        href="/courses"
-        className="group flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 font-medium text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
-      >
-        <span className="flex items-center gap-3">
-          <FontAwesomeIcon
-            icon={faBookOpen}
-            className="w-4 text-blue-600"
-          />
-          <span>รายวิชาของฉัน</span>
-        </span>
-        <FontAwesomeIcon
-          icon={faArrowRight}
-          className="text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
-        />
-      </Link>
-
-      <Link
-        href="/about"
-        className="group flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 font-medium text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
-      >
-        <span className="flex items-center gap-3">
-          <FontAwesomeIcon
-            icon={faCircleInfo}
-            className="w-4 text-blue-600"
-          />
-          <span>เกี่ยวกับฉัน</span>
-        </span>
-        <FontAwesomeIcon
-          icon={faArrowRight}
-          className="text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
-        />
-      </Link>
-    </nav>
-  </div>
-</main>
+    </main>
   );
 }
