@@ -32,8 +32,6 @@
 // }
 
 import * as MessageModel from "./messages";
-
-
 export async function createMessage(data: { name: string; email: string; message: string }) {
  if (!data.name || !data.email || !data.message) throw new Error('ข้อมูลไม่ครบ');
  return MessageModel.addMessage(data); // ← ต้อง await ตาม (ดูใน route.ts)
@@ -41,13 +39,10 @@ export async function createMessage(data: { name: string; email: string; message
 export async function listMessages() {
  return MessageModel.getMessages();
 }
-// export async function editMessage(id: string, updates: object) {
-//  try {
-//  return await MessageModel.updateMessage(id, updates);
-//  } catch (err) {
-//  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2025') {
-//  return null; // ให้Controller เดิมตอบ 404 เหมือน Week 8
-//  }
-//  throw err;
-//  }
-// }
+export async function editMessage(id: string, updates: object) {
+ try {
+ return MessageModel.updateMessage(id, updates);
+ } catch (err) { 
+  throw err;
+ }
+}
